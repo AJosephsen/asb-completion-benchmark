@@ -1,0 +1,11 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Tooling / local
+.idea/
+.vscode/
+*.env
+results/*.log

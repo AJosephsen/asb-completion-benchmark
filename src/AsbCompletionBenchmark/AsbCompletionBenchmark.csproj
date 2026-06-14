@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Azure Service Bus completion benchmark.
+    Deliberately uses ONLY the official, currently-supported building blocks so the
+    result can't be dismissed as "you held it wrong":
+      - Azure.Messaging.ServiceBus  (the latest .NET SDK; the older Microsoft.Azure.ServiceBus
+        is retired 30 Sep 2026 per Microsoft Learn)
+      - AMQP transport (the SDK default; Microsoft Learn calls it "the most efficient")
+      - DefaultAzureCredential (Microsoft's recommended, password-less auth)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>AsbCompletionBenchmark</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.18.2" />
+    <PackageReference Include="Azure.Identity" Version="1.13.1" />
+  </ItemGroup>
+
+</Project>
